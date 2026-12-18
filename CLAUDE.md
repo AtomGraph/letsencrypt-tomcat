@@ -75,7 +75,7 @@ GitHub Actions workflow (`.github/workflows/image.yml`) triggers on git tags:
 
 ## Key Files
 
-- **Dockerfile**: Base image from `tomcat:10.1.34-jdk17`, installs xsltproc
+- **Dockerfile**: Base image from `tomcat:10.1.63-jdk21-temurin`, installs xsltproc
 - **entrypoint.sh**: Certificate conversion and Tomcat configuration script
 - **letsencrypt-tomcat.xsl**: XSLT stylesheet for server.xml transformation
 

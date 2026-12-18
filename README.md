@@ -22,6 +22,7 @@ Supported environment variables:
 * `HTTP_REDIRECT_PORT`
 * `HTTP_CONNECTION_TIMEOUT`
 * `HTTP_COMPRESSION`
+* `HTTP_ENCODED_SOLIDUS_HANDLING` - what an encoded slash (`%2F`) in a request path does: `reject` (400), `decode` (to `/`) or `passthrough` (kept as `%2F`) (default: Tomcat's, `reject`)
 * `HTTPS` - enable HTTPS connector? (default: `false`)
 * `HTTPS_SCHEME`
 * `HTTPS_PORT`
@@ -30,6 +31,7 @@ Supported environment variables:
 * `HTTPS_PROXY_NAME`
 * `HTTPS_PROXY_PORT`
 * `HTTPS_COMPRESSION`
+* `HTTPS_ENCODED_SOLIDUS_HANDLING` - as `HTTP_ENCODED_SOLIDUS_HANDLING`, for the HTTPS connector
 * `JKS_FILE`
 * `JKS_KEY_PASSWORD`
 * `KEY_ALIAS`

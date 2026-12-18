@@ -84,6 +84,10 @@ if [ -n "$HTTP_COMPRESSION" ] ; then
     HTTP_COMPRESSION_PARAM="--stringparam Connector.compression.http $HTTP_COMPRESSION "
 fi
 
+if [ -n "$HTTP_ENCODED_SOLIDUS_HANDLING" ] ; then
+    HTTP_ENCODED_SOLIDUS_HANDLING_PARAM="--stringparam Connector.encodedSolidusHandling.http $HTTP_ENCODED_SOLIDUS_HANDLING "
+fi
+
 if [ -n "$HTTPS" ] ; then
     HTTPS_PARAM="--stringparam Connector.https $HTTPS "
 fi
@@ -114,6 +118,10 @@ fi
 
 if [ -n "$HTTPS_COMPRESSION" ] ; then
     HTTPS_COMPRESSION_PARAM="--stringparam Connector.compression.https $HTTPS_COMPRESSION "
+fi
+
+if [ -n "$HTTPS_ENCODED_SOLIDUS_HANDLING" ] ; then
+    HTTPS_ENCODED_SOLIDUS_HANDLING_PARAM="--stringparam Connector.encodedSolidusHandling.https $HTTPS_ENCODED_SOLIDUS_HANDLING "
 fi
 
 if [ -n "$JKS_FILE" ] ; then
@@ -161,6 +169,7 @@ transform="xsltproc \
   $HTTP_REDIRECT_PORT_PARAM \
   $HTTP_CONNECTION_TIMEOUT_PARAM \
   $HTTP_COMPRESSION_PARAM \
+  $HTTP_ENCODED_SOLIDUS_HANDLING_PARAM \
   $HTTPS_PARAM \
   $HTTPS_SCHEME_PARAM \
   $HTTPS_PORT_PARAM \
@@ -169,6 +178,7 @@ transform="xsltproc \
   $HTTPS_PROXY_NAME_PARAM \
   $HTTPS_PROXY_PORT_PARAM \
   $HTTPS_COMPRESSION_PARAM \
+  $HTTPS_ENCODED_SOLIDUS_HANDLING_PARAM \
   $JKS_FILE_PARAM \
   $JKS_KEY_PASSWORD_PARAM \
   $KEY_ALIAS_PARAM \
