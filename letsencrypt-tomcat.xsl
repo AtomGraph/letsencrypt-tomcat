@@ -11,6 +11,7 @@
     <xsl:param name="Connector.redirectPort.http"/>
     <xsl:param name="Connector.connectionTimeout.http"/>
     <xsl:param name="Connector.compression.http"/>
+    <xsl:param name="Connector.encodedSolidusHandling.http"/>
     <xsl:param name="Connector.https"/>
     <xsl:param name="Connector.scheme.https"/>
     <xsl:param name="Connector.port.https"/>
@@ -23,6 +24,7 @@
     <xsl:param name="Connector.keyAlias.https"/>
     <xsl:param name="Connector.keyPass.https"/>
     <xsl:param name="Connector.compression.https"/>
+    <xsl:param name="Connector.encodedSolidusHandling.https"/>
     <xsl:param name="RemoteIpValve" select="'false'"/>
     <xsl:param name="RemoteIpValve.protocolHeader" select="'X-Forwarded-Proto'"/>
     <xsl:param name="RemoteIpValve.portHeader" select="'X-Forwarded-Port'"/>
@@ -79,6 +81,12 @@
                 <xsl:if test="$Connector.compression.http">
                     <xsl:attribute name="compression">
                         <xsl:value-of select="$Connector.compression.http"/>
+                    </xsl:attribute>
+                </xsl:if>
+                <!-- what a %2F in a request path does: reject (Tomcat's default, 400), decode or passthrough -->
+                <xsl:if test="$Connector.encodedSolidusHandling.http">
+                    <xsl:attribute name="encodedSolidusHandling">
+                        <xsl:value-of select="$Connector.encodedSolidusHandling.http"/>
                     </xsl:attribute>
                 </xsl:if>
 
@@ -142,6 +150,11 @@
                 <xsl:if test="$Connector.compression.https">
                     <xsl:attribute name="compression">
                         <xsl:value-of select="$Connector.compression.https"/>
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if test="$Connector.encodedSolidusHandling.https">
+                    <xsl:attribute name="encodedSolidusHandling">
+                        <xsl:value-of select="$Connector.encodedSolidusHandling.https"/>
                     </xsl:attribute>
                 </xsl:if>
             </Connector>
